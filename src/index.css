@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --shadow-brutalist: 4px 4px 0px 0px var(--foreground);
+  --shadow-brutalist-lg: 8px 8px 0px 0px var(--foreground);
+  --shadow-brutalist-accent: 4px 4px 0px 0px var(--accent);
+}
+
+:root {
+  --background: #fdfdfd;
+  --foreground: #050505;
+  --accent: #87ceeb;
+  --accent-foreground: #050505;
+  --border: rgba(5, 5, 5, 0.1);
+  --surface: #ffffff;
+}
+
+.dark {
+  --background: #080808;
+  --foreground: #f0ede6;
+  --accent: #87ceeb;
+  --accent-foreground: #080808;
+  --border: rgba(240, 237, 230, 0.1);
+  --surface: #121212;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-accent selection:text-accent-foreground transition-colors duration-500 overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-extrabold tracking-tighter uppercase leading-[0.9];
+  }
+
+  /* Grainy texture overlay */
+  body::before {
+    content: "";
+    @apply fixed inset-0 z-[100] pointer-events-none opacity-[0.03] mix-blend-multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Ffilter id='noiseFilter'%3E%3FfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3F/filter%3E%3Frect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3F/svg%3E");
+  }
+}
+
+@layer utilities {
+  .brutalist-border {
+    @apply border-2 border-foreground;
+  }
+  
+  .glass {
+    @apply bg-background/70 backdrop-blur-xl border border-border;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1px currentColor;
+    color: transparent;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1 hover:translate-x-1;
+  }
+}
